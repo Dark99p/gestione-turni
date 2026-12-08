@@ -1,0 +1,54 @@
+appId: com.gestioneturni.app
+productName: Gestione Turni
+copyright: "Copyright (c) 2026 Leonardo Pisana"
+
+directories:
+  output: release
+  buildResources: .
+
+asar: false
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - assets/**/*
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.ico
+
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+    - target: pacman
+      arch: [x64]
+  icon: assets/icon.png
+  category: Office
+  synopsis: Gestione automatica dei turni mensili
+  description: >
+    Applicazione desktop per la gestione automatica dei turni mensili
+    di un servizio con più operatori. Algoritmo automatico con vincoli
+    contrattuali, export PDF e backup dati.
+  maintainer: Leonardo Pisana
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Gestione Turni
+  license: LICENSE
+  language: 1040
+
+afterPack: ./electron/afterPack.js
+
+publish: null

@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* Tailwind v4 default: dark: = prefers-color-scheme media query. Il toggle
+   dell'app aggiunge/rimuove la classe .dark su <html>, quindi serve questa
+   variant esplicita perché tutte le classi dark: rispondano al toggle invece
+   che (solo) al tema del sistema operativo. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+  }
+}
+
+/* ── Dark mode ───────────────────────────────────────────────────────────────
+   Palette:
+     #0F1117  background principale
+     #1A1D27  sidebar / header
+     #1E2130  card / pannelli
+     #2A2D3E  border / surface elevata
+     #E8EAF0  testo primario
+     #8B8FA8  testo secondario
+     #6366F1  accento primario
+     #818CF8  accento hover
+     #10B981  verde successo
+     #EF4444  rosso critico
+     #F59E0B  ambra warning
+   Unlayered CSS batte @layer utilities — nessun !important necessario.    */
+
+/* scrollbar */
+html.dark ::-webkit-scrollbar-thumb       { background: #2A2D3E; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #3d4160; }
+
+/* base document */
+html.dark,
+html.dark body { background-color: #0F1117; }
+
+/* ── layout: sidebar e header specifici (più precisi di bg-white) ── */
+html.dark aside   { background-color: #1A1D27; }
+html.dark header  { background-color: #1A1D27; }
+
+/* nav active item */
+html.dark nav .bg-gray-100 {
+  background-color: #2A2D3E;
+  border-left: 3px solid #6366F1;
+  padding-left: calc(0.5rem - 3px);
+}
+/* nav hover */
+html.dark nav button:hover { background-color: #222537; }
+
+/* ── superfici generiche ── */
+html.dark .bg-white    { background-color: #1E2130; }
+html.dark .bg-gray-50  { background-color: #1A1D27; }
+html.dark .bg-gray-100 { background-color: #2A2D3E; }
+
+/* ── testo ── */
+html.dark .text-gray-900 { color: #E8EAF0; }
+html.dark .text-gray-800 { color: #E8EAF0; }
+html.dark .text-gray-700 { color: #E8EAF0; }
+html.dark .text-gray-600 { color: #8B8FA8; }
+html.dark .text-gray-500 { color: #8B8FA8; }
+html.dark .text-gray-400 { color: #5a5e78; }
+html.dark .text-gray-300 { color: #2A2D3E; }
+
+/* ── bordi ── */
+html.dark .border-gray-50  { border-color: #1E2130; }
+html.dark .border-gray-100 { border-color: #2A2D3E; }
+html.dark .border-gray-200 { border-color: #2A2D3E; }
+
+/* ── input / select / textarea ── */
+html.dark input:not([type="range"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0F1117;
+  color: #E8EAF0;
+  border-color: #2A2D3E;
+}
+html.dark input::placeholder { color: #5a5e78; }
+html.dark option             { background-color: #1E2130; color: #E8EAF0; }
+
+/* ── KPI cards: .bg-white.border.border-gray-100.shadow-sm ── */
+html.dark .shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+html.dark .shadow-xl { box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+
+/* ── indigo (accento primario) ── */
+html.dark .bg-indigo-50     { background-color: #1a1b3a; }
+html.dark .bg-indigo-100    { background-color: #2a2b5e; }
+html.dark .bg-indigo-600    { background-color: #6366F1; }
+html.dark .text-indigo-600  { color: #6366F1; }
+html.dark .text-indigo-700  { color: #818CF8; }
+html.dark .border-indigo-200{ border-color: #3d3f8f; }
+html.dark .hover\:bg-indigo-700:hover { background-color: #4f52d4; }
+html.dark .focus\:ring-indigo-300:focus { box-shadow: 0 0 0 3px rgba(99,102,241,0.35); }
+
+/* ── emerald (verde successo #10B981) ── */
+html.dark .bg-emerald-50    { background-color: #0a2a1f; }
+html.dark .bg-emerald-100   { background-color: #134e35; }
+html.dark .text-emerald-500 { color: #10B981; }
+html.dark .text-emerald-600 { color: #10B981; }
+html.dark .text-emerald-700 { color: #34d399; }
+html.dark .text-emerald-800 { color: #6ee7b7; }
+html.dark .border-emerald-200{ border-color: #065f46; }
+
+/* ── red (rosso critico #EF4444) ── */
+html.dark .bg-red-50        { background-color: #2D1B1B; }
+html.dark .bg-red-100       { background-color: #3f1a1a; }
+html.dark .text-red-500     { color: #EF4444; }
+html.dark .text-red-600     { color: #EF4444; }
+html.dark .text-red-700     { color: #FCA5A5; }
+html.dark .border-red-100   { border-color: #EF4444; }
+html.dark .border-red-200   { border-color: #EF4444; }
+html.dark .border-red-300   { border-color: #dc2626; }
+html.dark .hover\:bg-red-50:hover { background-color: #3f1a1a; }
+
+/* ── amber (warning #F59E0B) ── */
+html.dark .bg-amber-50      { background-color: #2a1a05; }
+html.dark .bg-amber-100     { background-color: #3d2406; }
+html.dark .text-amber-500   { color: #F59E0B; }
+html.dark .text-amber-600   { color: #F59E0B; }
+html.dark .text-amber-700   { color: #fcd34d; }
+html.dark .text-amber-800   { color: #fbbf24; }
+html.dark .border-amber-200 { border-color: #92400e; }
+
+/* ── purple ── */
+html.dark .bg-purple-100    { background-color: #2d1052; }
+html.dark .text-purple-700  { color: #d8b4fe; }
+
+/* ── blue ── */
+html.dark .bg-blue-100      { background-color: #0f2744; }
+html.dark .text-blue-700    { color: #93c5fd; }
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  --ease-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── Focus ring ──────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.75);
+  outline-offset: 2px;
+  border-radius: 6px;
+  transition: outline-offset 80ms ease;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ── Global button micro-transition (override Tailwind transition-colors)    */
+/* Unlayered → same cascade layer as utilities; !important wins specificity   */
+button, [role="button"] {
+  transition: color 130ms var(--ease-strong),
+              background-color 130ms var(--ease-strong),
+              border-color 130ms var(--ease-strong),
+              opacity 130ms var(--ease-strong),
+              transform 130ms var(--ease-strong),
+              box-shadow 130ms var(--ease-strong) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Card hover lift ─────────────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 200ms var(--ease-strong),
+              box-shadow 200ms var(--ease-strong) !important;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+  }
+}
+html.dark .card-lift:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ── Calendar badge stagger animation ───────────────────────────────────── */
+@keyframes badge-in {
+  from { opacity: 0; transform: translateY(3px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.badge-stagger {
+  animation: badge-in 200ms var(--ease-strong) both;
+}
+
+/* ── Genera Turni ring-pulse while generating ────────────────────────────── */
+@keyframes ring-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.5); }
+  50%     { box-shadow: 0 0 0 7px rgba(99,102,241,0); }
+}
+.btn-generating {
+  animation: ring-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Stronger M / P / L badge colors ────────────────────────────────────── */
+.badge-M { background-color: #d1fae5 !important; border-color: #6ee7b7 !important; color: #064e3b !important; }
+.badge-P { background-color: #e0e7ff !important; border-color: #a5b4fc !important; color: #312e81 !important; }
+.badge-L { background-color: #fef3c7 !important; border-color: #f59e0b !important; color: #78350f !important; }
+html.dark .badge-M { background-color: #064e3b !important; border-color: #065f46 !important; color: #6ee7b7 !important; }
+html.dark .badge-P { background-color: #1e1b4b !important; border-color: #3730a3 !important; color: #a5b4fc !important; }
+html.dark .badge-L { background-color: #451a03 !important; border-color: #92400e !important; color: #fbbf24 !important; }
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm 10mm; }
+  #root { display: none !important; }
+  #print-calendar { display: block !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
